@@ -6,6 +6,8 @@ import json,subprocess,sys
 from pathlib import Path
 import numpy as np
 import imageio_ffmpeg
+import utils.transport
+import utils.session
 p=Path(sys.argv[1]);ff=imageio_ffmpeg.get_ffmpeg_exe();out=p.with_suffix('.mp4')
 subprocess.run([ff,'-v','error','-y','-i',str(p),'-vf','fps=30','-af','aresample=async=1:first_pts=0','-c:v','libx264','-threads','2','-preset','fast','-crf','20','-c:a','aac','-b:a','192k','-movflags','+faststart',str(out)],check=True)
 x=np.frombuffer(subprocess.check_output([ff,'-v','error','-i',str(out),'-vn','-ac','1','-ar','24000','-f','f32le','-']),np.float32)
